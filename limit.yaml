@@ -1,0 +1,21 @@
+# ПЕЧАТЬ 9 — ПРЕДЕЛ
+# У кластера аппетит скромнее, чем кажется.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: hungry
+  labels:
+    quest: seal-9
+spec:
+  containers:
+    - name: hungry
+      image: busybox:1.36
+      command: ["sh", "-c", "echo $MSG_B64 | base64 -d; sleep 3600"]
+      env:
+        - name: MSG_B64
+          value: "0J/QldCn0JDQotCsIDkg0KHQndCv0KLQkArQpNCg0JDQk9Cc0JXQndCiIElYOiB2ZWN0b3IKS1VCRQo="
+      resources:
+        requests:
+          memory: "64Gi"
+        limits:
+          memory: "64Gi"
